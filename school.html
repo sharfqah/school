@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>School Event Data Viewer</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: #f8fafc;
+            color: #334155;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .event-card {
+            max-width: 560px;
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 24px;
+            margin: 40px auto;
+            padding: 35px;
+            box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.1), 0 8px 10px -6px rgba(59, 130, 246, 0.1);
+        }
+
+        h1 {
+            color: #1e3a8a;
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+        }
+
+        p.subtitle {
+            color: #64748b;
+            font-size: 15px;
+            margin-bottom: 24px;
+        }
+
+        button {
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 14px 28px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s ease-in-out;
+            box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);
+        }
+
+        button:hover {
+            background-color: #1d4ed8;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 12px -2px rgba(37, 99, 235, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .info-box {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid #3b82f6;
+            border-radius: 12px;
+            margin-top: 20px;
+            padding: 18px;
+            text-align: left;
+            line-height: 1.6;
+        }
+
+        .info-box h2 {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #64748b;
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+
+        #status {
+            color: #16a34a;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        #eventDetails {
+            margin: 0;
+            color: #1e293b;
+            font-weight: 500;
+        }
+
+        #jsonOutput {
+            color: #0f172a;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 13px;
+            background-color: #f1f5f9;
+            padding: 10px;
+            border-radius: 6px;
+            margin: 0;
+            word-break: break-all;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="event-card">
+
+        <h1>School Event Data Viewer</h1>
+
+        <p class="subtitle">
+            Click the button to load school event details using JSON and asynchronous JavaScript.
+        </p>
+
+        <button onclick="showSchoolEvent()">Load Event Details</button>
+
+        <div class="info-box">
+            <h2>Loading Status</h2>
+            <p id="status">Waiting to load event data...</p>
+        </div>
+
+        <div class="info-box">
+            <h2>Event Details</h2>
+            <p id="eventDetails">No event loaded yet.</p>
+        </div>
+
+        <div class="info-box">
+            <h2>JSON Text Output</h2>
+            <p id="jsonOutput">{}</p>
+        </div>
+
+    </div>
+
+    <script>
+
+        // Callback function
+        function showLoadingMessage(message) {
+            document.getElementById("status").innerHTML = message;
+        }
+
+        // Promise in JavaScript
+        function fetchSchoolEventData(callback) {
+
+            callback("Loading school event data... Please wait.");
+
+            return new Promise(function (resolve) {
+
+                // Asynchronous JavaScript using setTimeout()
+                setTimeout(function () {
+
+                    // JSON data
+                    let schoolEvent = {
+                        eventName: "Annual Science Fair",
+                        date: "25 August 2026",
+                        time: "10:00 AM",
+                        venue: "School Auditorium",
+                        coordinator: "Ms. Bai",
+                        participants: 120,
+                        isRegistrationOpen: true
+                    };
+
+                    resolve(schoolEvent);
+
+                }, 2000);
+            });
+        }
+
+        // async/await in JavaScript
+        async function showSchoolEvent() {
+
+            let eventData = await fetchSchoolEventData(showLoadingMessage);
+
+            document.getElementById("status").innerHTML = "Event data loaded successfully!";
+
+            // JSON.stringify()
+            let jsonText = JSON.stringify(eventData);
+
+            // JSON.parse()
+            let parsedEvent = JSON.parse(jsonText);
+
+            // String concatenation to build the final display message
+            let eventMessage = "";
+            eventMessage = eventMessage + "<strong>Event Name:</strong> " + parsedEvent.eventName + "<br>";
+            eventMessage = eventMessage + "<strong>Date:</strong> " + parsedEvent.date + "<br>";
+            eventMessage = eventMessage + "<strong>Time:</strong> " + parsedEvent.time + "<br>";
+            eventMessage = eventMessage + "<strong>Venue:</strong> " + parsedEvent.venue + "<br>";
+            eventMessage = eventMessage + "<strong>Coordinator:</strong> " + parsedEvent.coordinator + "<br>";
+            eventMessage = eventMessage + "<strong>Participants:</strong> " + parsedEvent.participants + "<br>";
+
+            if (parsedEvent.isRegistrationOpen === true) {
+                eventMessage = eventMessage + "<strong>Registration Status:</strong> Open";
+            } else {
+                eventMessage = eventMessage + "<strong>Registration Status:</strong> Closed";
+            }
+
+            document.getElementById("eventDetails").innerHTML = eventMessage;
+            document.getElementById("jsonOutput").innerHTML = jsonText;
+        }
+
+    </script>
+
+</body>
+
+</html>
